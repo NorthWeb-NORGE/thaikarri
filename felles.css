@@ -166,17 +166,26 @@ header {
   z-index: 100;
 }
 
+/* Fylt rød knapp med hvite streker: synlig uansett lys/mørk modus.
+   (Tidligere mørkerøde streker uten bakgrunn forsvant i mørk modus.) */
 .hamburger {
   display: none;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
   gap: 5px;
+  width: 46px;
+  height: 46px;
+  background-color: var(--kontrast-rod);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(158, 42, 43, 0.35);
 }
 
 .hamburger span {
-  width: 30px;
+  width: 24px;
   height: 3px;
-  background-color: #8b2626; /* Thaikarri-rødfargen */
+  background-color: #ffffff;
   border-radius: 3px;
   transition: all 0.3s ease;
 }
@@ -254,4 +263,38 @@ header {
   text-shadow:
     0 0 5px #00e5ff,
     0 0 10px #00e5ff;
+}
+
+/* --- STENGT-MELDING (vises øverst på alle sider) --- */
+.stengt-banner {
+  background-color: var(--kontrast-gull);
+  color: var(--tekst-mork);
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.stengt-banner strong {
+  font-weight: 800;
+}
+
+.stengt-banner-takk {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Merknad i åpningstider-boksen på forsiden */
+.stengt-merknad {
+  color: var(--kontrast-rod);
+  font-weight: 700;
+  margin-bottom: 15px !important;
+}
+
+/* Gjør at el.hidden = true alltid skjuler elementet */
+[hidden] {
+  display: none !important;
 }

@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="index.css" />
   </head>
   <body>
+    <div class="stengt-banner" data-stengt role="status">
+      <strong>Vi holder stengt</strong> fra 19. desember 2026 og fram til 31.
+      januar 2027.
+      <span class="stengt-banner-takk"
+        >Takk for i år – vi ønsker deg en god jul og et godt nytt år!</span
+      >
+    </div>
     <header>
       <nav class="nav-container">
         <a href="index.html" class="logo-link">
@@ -53,6 +60,10 @@
       <section class="info-grid">
         <div class="info-box">
           <h3>Åpningstider</h3>
+          <p class="stengt-merknad" data-stengt>
+            Stengt 19. desember 2026 – 31. januar 2027. Åpningstidene under
+            gjelder når vi åpner igjen.
+          </p>
           <p><strong>Mandag - Torsdag:</strong> 14:00 - 20:00</p>
           <p><strong>Fredag:</strong> 11:00 - 20:00</p>
           <p><strong>Lørdag:</strong> 14:00 - 19:30</p>
@@ -114,6 +125,7 @@
         </p>
       </div>
     </footer>
+    <script src="stengt.js"></script>
     <script>
       function toggleMenu() {
         const nav = document.getElementById("nav-links");

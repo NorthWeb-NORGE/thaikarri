@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="meny.css" />
   </head>
   <body>
+    <div class="stengt-banner" data-stengt role="status">
+      <strong>Vi holder stengt</strong> fra 19. desember 2026 og fram til 31.
+      januar 2027.
+      <span class="stengt-banner-takk"
+        >Takk for i år – vi ønsker deg en god jul og et godt nytt år!</span
+      >
+    </div>
     <header>
       <nav class="nav-container">
         <a href="index.html" class="logo-link">
@@ -962,6 +969,13 @@
             <a href="tel:98691848" class="btn ring-btn">📞 Ring 986 91 848</a>
           </div>
 
+          <div class="ring-instruksjon" id="stengt-boks" style="display: none">
+            <p>
+              <strong>Vi har stengt</strong> fra 19. desember 2026 og fram til
+              31. januar 2027. Velkommen tilbake etterpå!
+            </p>
+          </div>
+
           <div class="ring-instruksjon" id="sondag-boks" style="display: none">
             <p>
               <strong>Vi har stengt på søndager.</strong> Takeaway-bestillinger
@@ -1094,6 +1108,7 @@
           totaltElement.innerText = "0,-";
           ringBoks.style.display = "none";
           document.getElementById("sondag-boks").style.display = "none";
+          document.getElementById("stengt-boks").style.display = "none";
           return;
         }
 
@@ -1123,13 +1138,18 @@
         totaltElement.innerText = sum + ",-";
 
         // Søndag (getDay() === 0): stengt for takeaway, kun catering
+        // Stengt i ferieperioden (se stengt.js): vis stengt-melding i stedet for "Ring oss nå"
         const erSondag = new Date().getDay() === 0;
-        ringBoks.style.display = erSondag ? "none" : "block";
-        document.getElementById("sondag-boks").style.display = erSondag
+        const erStengt = window.erStengt && window.erStengt();
+        ringBoks.style.display = erSondag || erStengt ? "none" : "block";
+        document.getElementById("stengt-boks").style.display = erStengt
           ? "block"
           : "none";
+        document.getElementById("sondag-boks").style.display =
+          erSondag && !erStengt ? "block" : "none";
       }
     </script>
+    <script src="stengt.js"></script>
     <script>
       function toggleMenu() {
         const nav = document.getElementById("nav-links");
